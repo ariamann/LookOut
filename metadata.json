@@ -1,0 +1,9 @@
+{
+  "name": "Lookout",
+  "description": "An ephemeral, AI-curated video news platform where content disappears after 12 hours.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

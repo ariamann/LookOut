@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Lookout</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <!-- Leaflet MarkerCluster -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css" />
+    <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
+
+    <style>
+      body {
+        background-color: #000000;
+        color: #ffffff;
+        font-family: 'Inter', sans-serif;
+        overscroll-behavior-y: none; /* Prevent pull-to-refresh on mobile */
+      }
+      /* Hide scrollbar for cleaner UI */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      .snap-y-mandatory {
+        scroll-snap-type: y mandatory;
+      }
+      .snap-center {
+        scroll-snap-align: center;
+      }
+      
+      /* Custom Map Styles */
+      .leaflet-container {
+        background: #09090b; /* Zinc-950 */
+        font-family: 'Inter', sans-serif;
+      }
+      .leaflet-popup-content-wrapper {
+        background: rgba(20, 20, 20, 0.8);
+        backdrop-filter: blur(12px);
+        color: white;
+        border-radius: 12px;
+        border: 1px solid rgba(255,255,255,0.1);
+        padding: 0;
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+      }
+      .leaflet-popup-tip {
+        background: rgba(20, 20, 20, 0.8);
+      }
+      .leaflet-popup-close-button {
+        color: #999 !important;
+      }
+
+      /* Cluster Styles */
+      .marker-cluster-small, .marker-cluster-medium, .marker-cluster-large {
+        background-color: rgba(220, 38, 38, 0.6); /* Red-600 with opacity */
+        border-radius: 50%;
+      }
+      .marker-cluster-small div, .marker-cluster-medium div, .marker-cluster-large div {
+        background-color: rgba(185, 28, 28, 0.9); /* Red-700 */
+        color: white;
+        font-weight: bold;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Custom Pulse Marker */
+      .pulse-marker {
+        position: relative;
+        width: 20px;
+        height: 20px;
+      }
+      .pulse-dot {
+        width: 12px;
+        height: 12px;
+        background-color: #EF4444; /* Red-500 */
+        border: 2px solid white;
+        border-radius: 50%;
+        position: absolute;
+        top: 4px;
+        left: 4px;
+        z-index: 2;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+      }
+      .pulse-ring {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background-color: rgba(239, 68, 68, 0.6);
+        animation: pulse 2s infinite;
+        z-index: 1;
+      }
+      @keyframes pulse {
+        0% { transform: scale(0.5); opacity: 1; }
+        100% { transform: scale(2.5); opacity: 0; }
+      }
+      
+      /* User Location Marker */
+      .user-marker-dot {
+        width: 16px;
+        height: 16px;
+        background-color: #3B82F6; /* Blue-500 */
+        border: 2px solid white;
+        border-radius: 50%;
+        box-shadow: 0 0 15px rgba(59, 130, 246, 0.6);
+      }
+
+      /* Glassmorphism Utilities */
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .glass-panel-dark {
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
